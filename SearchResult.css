@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════════════════════
+   SearchResult.css
+═══════════════════════════════════════════════════════════════ */
+
+.result-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px 14px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+  animation: slide-in 0.35s var(--ease-out) both;
+}
+.result-card:nth-child(1) { animation-delay: 0.00s; }
+.result-card:nth-child(2) { animation-delay: 0.05s; }
+.result-card:nth-child(3) { animation-delay: 0.10s; }
+.result-card:nth-child(4) { animation-delay: 0.14s; }
+.result-card:nth-child(5) { animation-delay: 0.17s; }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.result-card:hover {
+  border-color: var(--border-default);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+/* Top-3 accent bars */
+.result-card.rank-1::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+.result-card.rank-2::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--text-secondary); }
+.result-card.rank-3::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--score-low); }
+
+/* ── Rank badge ── */
+.result-rank {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── Header ── */
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.result-file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.result-file-ext {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.result-file-ext.pdf { background: rgba(240,165,0,0.12); color: var(--accent); }
+.result-file-ext.txt { background: rgba(61,220,132,0.1); color: var(--success); }
+.result-file-name {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.result-chunk-id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Score badge ── */
+.score-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  overflow: hidden;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+.score-bar {
+  position: absolute;
+  inset: 0;
+  transition: width 0.5s var(--ease-out);
+  opacity: 0.07;
+}
+.score-badge.high .score-bar { background: var(--score-high); }
+.score-badge.mid  .score-bar { background: var(--score-mid); }
+.score-badge.low  .score-bar { background: var(--score-low); }
+.score-value {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+.score-badge.high .score-value { color: var(--score-high); }
+.score-badge.mid  .score-value { color: var(--score-mid); }
+.score-badge.low  .score-value { color: var(--score-low); }
+.score-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Text content ── */
+.result-text-wrapper { margin-bottom: 12px; }
+.result-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.expand-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin-top: 6px;
+  padding: 0;
+  transition: opacity 0.12s;
+}
+.expand-btn:hover { opacity: 0.7; }
+
+/* ── Score track (bottom bar) ── */
+.score-track {
+  height: 2px;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.score-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s var(--ease-out);
+}
+.score-fill.high { background: var(--score-high); }
+.score-fill.mid  { background: var(--score-mid); }
+.score-fill.low  { background: var(--score-low); }

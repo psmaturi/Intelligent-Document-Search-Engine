@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════════
+   global.css — Design tokens & CSS reset
+   Aesthetic: Industrial-minimal with amber accent
+   Fonts: Syne (headings), DM Sans (body), DM Mono (code/data)
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Palette ── */
+  --bg-base:         #0d0e10;
+  --bg-surface:      #141518;
+  --bg-elevated:     #1c1d22;
+  --bg-hover:        #23252c;
+  --border-subtle:   #2a2c35;
+  --border-default:  #383b47;
+  --border-active:   #f0a500;
+
+  --text-primary:    #e8e9ec;
+  --text-secondary:  #8a8d9a;
+  --text-muted:      #4e5160;
+  --text-inverse:    #0d0e10;
+
+  --accent:          #f0a500;
+  --accent-dim:      rgba(240, 165, 0, 0.12);
+  --accent-glow:     rgba(240, 165, 0, 0.25);
+
+  --success:         #3ddc84;
+  --success-dim:     rgba(61, 220, 132, 0.10);
+  --error:           #ff5c5c;
+  --error-dim:       rgba(255, 92, 92, 0.10);
+
+  --score-high:      #3ddc84;
+  --score-mid:       #f0a500;
+  --score-low:       #ff8c42;
+
+  /* ── Typography ── */
+  --font-display:    'Syne', sans-serif;
+  --font-body:       'DM Sans', sans-serif;
+  --font-mono:       'DM Mono', monospace;
+
+  /* ── Spacing ── */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+
+  /* ── Transitions ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:  cubic-bezier(0.64, 0, 0.78, 0);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+input, select, textarea { font-family: var(--font-body); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-active); }
+
+/* ── Reusable: spinner ── */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Reusable: page header ── */
+.page-header {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 40px 48px 32px;
+}
+.page-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.page-subtitle {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.65;
+}
+.page-subtitle strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
